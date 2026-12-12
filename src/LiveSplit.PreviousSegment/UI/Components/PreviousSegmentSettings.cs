@@ -25,6 +25,7 @@ public partial class PreviousSegmentSettings : UserControl
     public TimeAccuracy DeltaAccuracy { get; set; }
     public bool DropDecimals { get; set; }
     public bool Display2Rows { get; set; }
+    public bool ShowPossibleTimeSaveText { get; set; }
     public bool ShowPossibleTimeSave { get; set; }
     public bool DropDecimalsPossibleTimeSave { get; set; }
     public TimeAccuracy TimeSaveAccuracy { get; set; }
@@ -48,6 +49,7 @@ public partial class PreviousSegmentSettings : UserControl
         DropDecimals = true;
         Comparison = "Current Comparison";
         Display2Rows = false;
+        ShowPossibleTimeSaveText = false;
         ShowPossibleTimeSave = false;
         DropDecimalsPossibleTimeSave = false;
 
@@ -58,6 +60,7 @@ public partial class PreviousSegmentSettings : UserControl
         btnColor2.DataBindings.Add("BackColor", this, "BackgroundColor2", false, DataSourceUpdateMode.OnPropertyChanged);
         chkDropDecimals.DataBindings.Add("Checked", this, "DropDecimals", false, DataSourceUpdateMode.OnPropertyChanged);
         cmbComparison.DataBindings.Add("SelectedItem", this, "Comparison", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkDisplayPossibleTimeText.DataBindings.Add("Checked", this, "ShowPossibleTimeSaveText", false, DataSourceUpdateMode.OnPropertyChanged);
         chkPossibleTimeSave.DataBindings.Add("Checked", this, "ShowPossibleTimeSave", false, DataSourceUpdateMode.OnPropertyChanged);
         chkDropDecimalsPossibleTimeSave.DataBindings.Add("Checked", this, "DropDecimalsPossibleTimeSave", false, DataSourceUpdateMode.OnPropertyChanged);
     }
@@ -157,6 +160,7 @@ public partial class PreviousSegmentSettings : UserControl
         DropDecimals = SettingsHelper.ParseBool(element["DropDecimals"]);
         Comparison = SettingsHelper.ParseString(element["Comparison"]);
         Display2Rows = SettingsHelper.ParseBool(element["Display2Rows"], false);
+        ShowPossibleTimeSaveText = SettingsHelper.ParseBool(element["ShowPossibleTimeSaveText"], false);
         ShowPossibleTimeSave = SettingsHelper.ParseBool(element["ShowPossibleTimeSave"], false);
         DropDecimalsPossibleTimeSave = SettingsHelper.ParseBool(element["DropDecimalsPossibleTimeSave"]);
         TimeSaveAccuracy = SettingsHelper.ParseEnum(element["TimeSaveAccuracy"], TimeAccuracy.Tenths);
@@ -186,6 +190,7 @@ public partial class PreviousSegmentSettings : UserControl
         SettingsHelper.CreateSetting(document, parent, "DropDecimals", DropDecimals) ^
         SettingsHelper.CreateSetting(document, parent, "Comparison", Comparison) ^
         SettingsHelper.CreateSetting(document, parent, "Display2Rows", Display2Rows) ^
+        SettingsHelper.CreateSetting(document, parent, "ShowPossibleTimeSaveText", ShowPossibleTimeSaveText) ^
         SettingsHelper.CreateSetting(document, parent, "ShowPossibleTimeSave", ShowPossibleTimeSave) ^
         SettingsHelper.CreateSetting(document, parent, "DropDecimalsPossibleTimeSave", DropDecimalsPossibleTimeSave) ^
         SettingsHelper.CreateSetting(document, parent, "TimeSaveAccuracy", TimeSaveAccuracy);
@@ -213,6 +218,6 @@ public partial class PreviousSegmentSettings : UserControl
 
     private void chkPossibleTimeSave_CheckedChanged(object sender, EventArgs e)
     {
-        rdoTimeSaveSeconds.Enabled = rdoTimeSaveTenths.Enabled = rdoTimeSaveHundredths.Enabled = rdoMilliseconds.Enabled = chkDropDecimalsPossibleTimeSave.Enabled = boxTimeSaveAccuracy.Enabled = chkPossibleTimeSave.Checked;
+        rdoTimeSaveSeconds.Enabled = rdoTimeSaveTenths.Enabled = rdoTimeSaveHundredths.Enabled = rdoMilliseconds.Enabled = chkDropDecimalsPossibleTimeSave.Enabled = boxTimeSaveAccuracy.Enabled = chkDisplayPossibleTimeText.Enabled = chkPossibleTimeSave.Checked;
     }
 }

@@ -60,6 +60,7 @@
             this.rdoTimeSaveHundredths = new System.Windows.Forms.RadioButton();
             this.chkPossibleTimeSave = new System.Windows.Forms.CheckBox();
             this.chkDropDecimalsPossibleTimeSave = new System.Windows.Forms.CheckBox();
+            this.chkDisplayPossibleTimeText = new System.Windows.Forms.CheckBox();
             this.tableLayoutPanel1.SuspendLayout();
             this.groupBox6.SuspendLayout();
             this.tableLayoutPanel7.SuspendLayout();
@@ -100,7 +101,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 83F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 102F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 102F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(462, 374);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(462, 403);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // groupBox6
@@ -380,7 +381,7 @@
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox2.Location = new System.Drawing.Point(3, 275);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(456, 96);
+            this.groupBox2.Size = new System.Drawing.Size(456, 125);
             this.groupBox2.TabIndex = 43;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Possible Time Save";
@@ -390,16 +391,18 @@
             this.tableLayoutPanel3.ColumnCount = 2;
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
-            this.tableLayoutPanel3.Controls.Add(this.boxTimeSaveAccuracy, 0, 1);
+            this.tableLayoutPanel3.Controls.Add(this.boxTimeSaveAccuracy, 0, 2);
             this.tableLayoutPanel3.Controls.Add(this.chkPossibleTimeSave, 0, 0);
             this.tableLayoutPanel3.Controls.Add(this.chkDropDecimalsPossibleTimeSave, 1, 0);
+            this.tableLayoutPanel3.Controls.Add(this.chkDisplayPossibleTimeText, 0, 1);
             this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 16);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
-            this.tableLayoutPanel3.RowCount = 2;
+            this.tableLayoutPanel3.RowCount = 3;
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(450, 77);
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(450, 106);
             this.tableLayoutPanel3.TabIndex = 0;
             // 
             // boxTimeSaveAccuracy
@@ -407,7 +410,7 @@
             this.tableLayoutPanel3.SetColumnSpan(this.boxTimeSaveAccuracy, 2);
             this.boxTimeSaveAccuracy.Controls.Add(this.tableLayoutPanel4);
             this.boxTimeSaveAccuracy.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.boxTimeSaveAccuracy.Location = new System.Drawing.Point(3, 32);
+            this.boxTimeSaveAccuracy.Location = new System.Drawing.Point(3, 61);
             this.boxTimeSaveAccuracy.Name = "boxTimeSaveAccuracy";
             this.boxTimeSaveAccuracy.Size = new System.Drawing.Size(444, 42);
             this.boxTimeSaveAccuracy.TabIndex = 2;
@@ -509,6 +512,19 @@
             this.chkDropDecimalsPossibleTimeSave.Text = "Drop Decimals When More Than 1 Minute";
             this.chkDropDecimalsPossibleTimeSave.UseVisualStyleBackColor = true;
             // 
+            // chkDisplayPossibleTimeText
+            // 
+            this.chkDisplayPossibleTimeText.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkDisplayPossibleTimeText.AutoSize = true;
+            this.tableLayoutPanel3.SetColumnSpan(this.chkDisplayPossibleTimeText, 2);
+            this.chkDisplayPossibleTimeText.Location = new System.Drawing.Point(7, 35);
+            this.chkDisplayPossibleTimeText.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkDisplayPossibleTimeText.Name = "chkDisplayPossibleTimeText";
+            this.chkDisplayPossibleTimeText.Size = new System.Drawing.Size(440, 17);
+            this.chkDisplayPossibleTimeText.TabIndex = 44;
+            this.chkDisplayPossibleTimeText.Text = "Show Possible Time Save Text";
+            this.chkDisplayPossibleTimeText.UseVisualStyleBackColor = true;
+            // 
             // PreviousSegmentSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -516,7 +532,7 @@
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "PreviousSegmentSettings";
             this.Padding = new System.Windows.Forms.Padding(7);
-            this.Size = new System.Drawing.Size(476, 388);
+            this.Size = new System.Drawing.Size(476, 417);
             this.Load += new System.EventHandler(this.PreviousSegmentSettings_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
@@ -573,5 +589,6 @@
         private System.Windows.Forms.RadioButton rdoDeltaMilliseconds;
         private System.Windows.Forms.RadioButton rdoMilliseconds;
         private System.Windows.Forms.CheckBox chkDropDecimalsPossibleTimeSave;
+        private System.Windows.Forms.CheckBox chkDisplayPossibleTimeText;
     }
 }

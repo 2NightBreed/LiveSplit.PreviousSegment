@@ -166,9 +166,10 @@ public class PreviousSegment : IComponent
 
         string comparisonName = CompositeComparisons.GetShortComparisonName(comparison);
         string componentName = T("Previous Segment") + (Settings.Comparison == "Current Comparison" ? "" : " (" + comparisonName + ")");
+        string comparisonSuffix = Settings.Comparison == "Current Comparison" ? "" : " (" + comparisonName + ")";
+        string possibleTimeSaveName = T("Possible Time Save") + comparisonSuffix;
 
         InternalComponent.LongestString = componentName;
-        InternalComponent.InformationName = componentName;
 
         DeltaFormatter.Accuracy = Settings.DeltaAccuracy;
         DeltaFormatter.DropDecimals = Settings.DropDecimals;
@@ -178,18 +179,49 @@ public class PreviousSegment : IComponent
         TimeSpan? timeChange = null;
         TimeSpan? timeSave = null;
         TimeSpan? liveSegment = LiveSplitStateHelper.CheckLiveDelta(state, false, comparison, state.CurrentTimingMethod);
-        if (state.CurrentPhase != TimerPhase.NotRunning)
+        Color textColor = Settings.OverrideTextColor ? Settings.TextColor : state.LayoutSettings.TextColor;
+        bool isFirstSegment = state.CurrentSplitIndex == 0;
+        bool showPossibleTimeSaveText = Settings.ShowPossibleTimeSaveText;
+        bool isNotRunning = state.CurrentPhase == TimerPhase.NotRunning;
+        bool showPossibleTimeSaveTextAndEnabled = showPossibleTimeSaveText
+            && Settings.ShowPossibleTimeSave;
+        bool displayPossibleTimeSaveName = showPossibleTimeSaveTextAndEnabled
+            && !isNotRunning
+            && isFirstSegment
+            && liveSegment == null;
+        bool displayCombinedName = showPossibleTimeSaveTextAndEnabled
+            && !isNotRunning
+            && (liveSegment != null || !isFirstSegment);
+        string combinedName = liveSegment != null
+            ? T("Live Segment") + "/ " + T("Possible Time Save") + comparisonSuffix
+            : T("Previous Segment") + "/ " + T("Possible Time Save") + comparisonSuffix;
+
+        if (displayPossibleTimeSaveName)
+        {
+            timeSave = GetPossibleTimeSave(state, 0, comparison);
+            InternalComponent.InformationName = possibleTimeSaveName;
+            InternalComponent.LongestString = possibleTimeSaveName;
+            InternalComponent.ValueLabel.ForeColor = textColor;
+        }
+        else if (state.CurrentPhase != TimerPhase.NotRunning)
         {
             if (liveSegment != null)
             {
                 timeChange = liveSegment;
                 timeSave = GetPossibleTimeSave(state, state.CurrentSplitIndex, comparison);
-                InternalComponent.InformationName = T("Live Segment") + (Settings.Comparison == "Current Comparison" ? "" : " (" + comparisonName + ")");
+                InternalComponent.InformationName = displayCombinedName
+                    ? combinedName
+                    : T("Live Segment") + comparisonSuffix;
             }
             else if (state.CurrentSplitIndex > 0)
             {
                 timeChange = LiveSplitStateHelper.GetPreviousSegmentDelta(state, state.CurrentSplitIndex - 1, comparison, state.CurrentTimingMethod);
                 timeSave = GetPossibleTimeSave(state, state.CurrentSplitIndex - 1, comparison);
+                InternalComponent.InformationName = displayCombinedName ? combinedName : componentName;
+            }
+            else
+            {
+                InternalComponent.InformationName = displayCombinedName ? combinedName : componentName;
             }
 
             if (timeChange != null)
@@ -207,13 +239,55 @@ public class PreviousSegment : IComponent
         }
         else
         {
+            if (displayCombinedName)
+            {
+                timeSave = GetPossibleTimeSave(state, 0, comparison);
+            }
+
+            InternalComponent.InformationName = displayCombinedName ? combinedName : componentName;
             InternalComponent.ValueLabel.ForeColor = Settings.OverrideTextColor ? Settings.TextColor : state.LayoutSettings.TextColor;
+        }
+
+        bool hasPossibleTimeSave = timeSave.HasValue && timeSave.Value != TimeSpan.Zero;
+        displayPossibleTimeSaveName = displayPossibleTimeSaveName && hasPossibleTimeSave;
+        displayCombinedName = displayCombinedName && hasPossibleTimeSave;
+
+        if (!displayPossibleTimeSaveName && !displayCombinedName)
+        {
+            InternalComponent.InformationName = liveSegment != null
+                ? T("Live Segment") + comparisonSuffix
+                : componentName;
+            InternalComponent.LongestString = componentName;
+        }
+
+        if (displayCombinedName)
+        {
+            InternalComponent.LongestString = combinedName;
         }
 
         if (InternalComponent.InformationName != previousNameText)
         {
             InternalComponent.AlternateNameText.Clear();
-            if (liveSegment != null)
+            if (displayPossibleTimeSaveName)
+            {
+                InternalComponent.AlternateNameText.Add(T("Possible Time Save"));
+                InternalComponent.AlternateNameText.Add(T("Poss. Time Save"));
+                InternalComponent.AlternateNameText.Add(T("Time Save"));
+            }
+            else if (displayCombinedName)
+            {
+                string combinedBaseName = liveSegment != null ? T("Live Segment") : T("Previous Segment");
+                string combinedShortName = liveSegment != null ? T("Live Seg.") : T("Prev. Segment");
+                string combinedShorterName = liveSegment != null ? T("Live Seg.") : T("Prev. Seg.");
+                string combinedShortestName = liveSegment != null ? T("Live Seg.") : T("Prev. Seg.");
+                InternalComponent.AlternateNameText.Add(combinedBaseName + "/ " + T("Possible Time Save"));
+                InternalComponent.AlternateNameText.Add(combinedShortName + "/ " + T("Poss. Time Save"));
+                InternalComponent.AlternateNameText.Add(combinedShorterName + "/ " + T("Poss. Time Save"));
+                InternalComponent.AlternateNameText.Add(combinedShortestName + "/ " + T("Poss. Time Save"));
+                InternalComponent.AlternateNameText.Add(combinedShortestName + "/ " + T("Poss. Time Save"));
+                InternalComponent.AlternateNameText.Add(combinedShortestName + "/ " + T("Time Save"));
+            }
+            else if (liveSegment != null)
             {
                 InternalComponent.AlternateNameText.Add(T("Live Segment"));
                 InternalComponent.AlternateNameText.Add(T("Live Seg."));
@@ -228,20 +302,43 @@ public class PreviousSegment : IComponent
             previousNameText = InternalComponent.InformationName;
         }
 
-        bool isPossibleTimeSaveNull = timeSave == null;
-        bool isPossibleTimeSaveZero = timeSave == TimeSpan.Zero;
-        bool isPossibleTimeSaveNullOrZero = isPossibleTimeSaveNull || isPossibleTimeSaveZero;
-        bool shouldShowPossibleTimeSave = !isPossibleTimeSaveNullOrZero && Settings.ShowPossibleTimeSave;
+        InternalComponent.NameLabel.TextSegments = displayPossibleTimeSaveName
+            ? new[]
+            {
+                new SimpleLabel.TextSegment(T("Possible Time Save"), state.LayoutSettings.AheadGainingTimeColor),
+                new SimpleLabel.TextSegment(T("Poss. Time Save"), state.LayoutSettings.AheadGainingTimeColor),
+                new SimpleLabel.TextSegment(T("Time Save"), state.LayoutSettings.AheadGainingTimeColor)
+            }
+            : displayCombinedName
+                ? new[]
+                {
+                    new SimpleLabel.TextSegment(liveSegment != null ? T("Live Segment") : T("Previous Segment"), textColor),
+                    new SimpleLabel.TextSegment(liveSegment != null ? T("Live Seg.") : T("Prev. Segment"), textColor),
+                    new SimpleLabel.TextSegment(liveSegment != null ? T("Live Seg.") : T("Prev. Seg."), textColor),
+                    new SimpleLabel.TextSegment("/ ", textColor),
+                    new SimpleLabel.TextSegment(T("Possible Time Save"), state.LayoutSettings.AheadGainingTimeColor),
+                    new SimpleLabel.TextSegment(T("Poss. Time Save"), state.LayoutSettings.AheadGainingTimeColor),
+                    new SimpleLabel.TextSegment(T("Time Save"), state.LayoutSettings.AheadGainingTimeColor)
+                }
+                : null;
 
-        string deltaText = DeltaFormatter.Format(timeChange);
+        bool shouldShowPossibleTimeSave = hasPossibleTimeSave && Settings.ShowPossibleTimeSave;
+
+        string deltaText = displayPossibleTimeSaveName ? "" : DeltaFormatter.Format(timeChange);
         string timeSaveText = shouldShowPossibleTimeSave ? TimeSaveFormatter.Format(timeSave) : null;
-        InternalComponent.InformationValue = deltaText
-            + (timeSaveText != null ? " / " + timeSaveText : "");
+        InternalComponent.InformationValue = displayPossibleTimeSaveName
+            ? timeSaveText ?? ""
+            : deltaText + (timeSaveText != null ? " / " + timeSaveText : "");
 
-        Color textColor = Settings.OverrideTextColor ? Settings.TextColor : state.LayoutSettings.TextColor;
         Color deltaColor = InternalComponent.ValueLabel.ForeColor;
-        InternalComponent.ValueLabel.TextSegments =
-            timeSaveText != null
+        InternalComponent.ValueLabel.TextSegments = displayPossibleTimeSaveName
+            ? timeSaveText != null
+                ? new[]
+                {
+                    new SimpleLabel.TextSegment(timeSaveText, state.LayoutSettings.AheadGainingTimeColor)
+                }
+                : Array.Empty<SimpleLabel.TextSegment>()
+            : timeSaveText != null
                 ? new[]
                 {
                     new SimpleLabel.TextSegment(deltaText, deltaColor),
