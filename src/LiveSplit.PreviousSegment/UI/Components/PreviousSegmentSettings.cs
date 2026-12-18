@@ -28,7 +28,10 @@ public partial class PreviousSegmentSettings : UserControl
     public bool ShowPossibleTimeSaveText { get; set; }
     public bool ShowPossibleTimeSave { get; set; }
     public bool DropDecimalsPossibleTimeSave { get; set; }
+    public bool ShowSegmentTime { get; set; }
+    public bool ShowSegmentTimeHelperText { get; set; }
     public TimeAccuracy TimeSaveAccuracy { get; set; }
+    public TimeAccuracy SegmentTimeAccuracy { get; set; }
 
     public string Comparison { get; set; }
     public LiveSplitState CurrentState { get; set; }
@@ -52,6 +55,9 @@ public partial class PreviousSegmentSettings : UserControl
         ShowPossibleTimeSaveText = false;
         ShowPossibleTimeSave = false;
         DropDecimalsPossibleTimeSave = false;
+        ShowSegmentTime = false;
+        ShowSegmentTimeHelperText = false;
+        SegmentTimeAccuracy = TimeAccuracy.Tenths;
 
         btnTextColor.DataBindings.Add("BackColor", this, "TextColor", false, DataSourceUpdateMode.OnPropertyChanged);
         chkOverride.DataBindings.Add("Checked", this, "OverrideTextColor", false, DataSourceUpdateMode.OnPropertyChanged);
@@ -63,6 +69,8 @@ public partial class PreviousSegmentSettings : UserControl
         chkDisplayPossibleTimeText.DataBindings.Add("Checked", this, "ShowPossibleTimeSaveText", false, DataSourceUpdateMode.OnPropertyChanged);
         chkPossibleTimeSave.DataBindings.Add("Checked", this, "ShowPossibleTimeSave", false, DataSourceUpdateMode.OnPropertyChanged);
         chkDropDecimalsPossibleTimeSave.DataBindings.Add("Checked", this, "DropDecimalsPossibleTimeSave", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkShowSegmentTime.DataBindings.Add("Checked", this, "ShowSegmentTime", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkShowSegmentTimeHelperText.DataBindings.Add("Checked", this, "ShowSegmentTimeHelperText", false, DataSourceUpdateMode.OnPropertyChanged);
     }
 
     private void chkOverride_CheckedChanged(object sender, EventArgs e)
@@ -94,6 +102,7 @@ public partial class PreviousSegmentSettings : UserControl
     {
         chkOverride_CheckedChanged(null, null);
         chkPossibleTimeSave_CheckedChanged(null, null);
+        chkShowSegmentTime_CheckedChanged(null, null);
         cmbComparison.Items.Clear();
         cmbComparison.Items.Add("Current Comparison");
         cmbComparison.Items.AddRange(CurrentState.Run.Comparisons.Where(x => x is not BestSplitTimesComparisonGenerator.ComparisonName and not NoneComparisonGenerator.ComparisonName).ToArray());
@@ -108,6 +117,10 @@ public partial class PreviousSegmentSettings : UserControl
         rdoTimeSaveHundredths.Checked = TimeSaveAccuracy == TimeAccuracy.Hundredths;
         rdoTimeSaveTenths.Checked = TimeSaveAccuracy == TimeAccuracy.Tenths;
         rdoTimeSaveSeconds.Checked = TimeSaveAccuracy == TimeAccuracy.Seconds;
+        rdoSegmentTimeHundredths.Checked = SegmentTimeAccuracy == TimeAccuracy.Hundredths;
+        rdoSegmentTimeTenths.Checked = SegmentTimeAccuracy == TimeAccuracy.Tenths;
+        rdoSegmentTimeSeconds.Checked = SegmentTimeAccuracy == TimeAccuracy.Seconds;
+        rdoSegmentTimeMilliseconds.Checked = SegmentTimeAccuracy == TimeAccuracy.Milliseconds;
         if (Mode == LayoutMode.Horizontal)
         {
             chkTwoRows.Enabled = false;
@@ -140,6 +153,15 @@ public partial class PreviousSegmentSettings : UserControl
             : TimeAccuracy.Milliseconds;
     }
 
+    private void UpdateSegmentTimeAccuracy()
+    {
+        SegmentTimeAccuracy =
+            rdoSegmentTimeSeconds.Checked ? TimeAccuracy.Seconds
+            : rdoSegmentTimeTenths.Checked ? TimeAccuracy.Tenths
+            : rdoSegmentTimeHundredths.Checked ? TimeAccuracy.Hundredths
+            : TimeAccuracy.Milliseconds;
+    }
+
     private void cmbGradientType_SelectedIndexChanged(object sender, EventArgs e)
     {
         btnColor1.Visible = cmbGradientType.SelectedItem.ToString() != "Plain";
@@ -164,6 +186,9 @@ public partial class PreviousSegmentSettings : UserControl
         ShowPossibleTimeSave = SettingsHelper.ParseBool(element["ShowPossibleTimeSave"], false);
         DropDecimalsPossibleTimeSave = SettingsHelper.ParseBool(element["DropDecimalsPossibleTimeSave"]);
         TimeSaveAccuracy = SettingsHelper.ParseEnum(element["TimeSaveAccuracy"], TimeAccuracy.Tenths);
+        ShowSegmentTime = SettingsHelper.ParseBool(element["ShowSegmentTime"], false);
+        ShowSegmentTimeHelperText = SettingsHelper.ParseBool(element["ShowSegmentTimeHelperText"], false);
+        SegmentTimeAccuracy = SettingsHelper.ParseEnum(element["SegmentTimeAccuracy"], TimeAccuracy.Tenths);
     }
 
     public XmlNode GetSettings(XmlDocument document)
@@ -193,7 +218,10 @@ public partial class PreviousSegmentSettings : UserControl
         SettingsHelper.CreateSetting(document, parent, "ShowPossibleTimeSaveText", ShowPossibleTimeSaveText) ^
         SettingsHelper.CreateSetting(document, parent, "ShowPossibleTimeSave", ShowPossibleTimeSave) ^
         SettingsHelper.CreateSetting(document, parent, "DropDecimalsPossibleTimeSave", DropDecimalsPossibleTimeSave) ^
-        SettingsHelper.CreateSetting(document, parent, "TimeSaveAccuracy", TimeSaveAccuracy);
+        SettingsHelper.CreateSetting(document, parent, "TimeSaveAccuracy", TimeSaveAccuracy) ^
+        SettingsHelper.CreateSetting(document, parent, "ShowSegmentTime", ShowSegmentTime) ^
+        SettingsHelper.CreateSetting(document, parent, "ShowSegmentTimeHelperText", ShowSegmentTimeHelperText) ^
+        SettingsHelper.CreateSetting(document, parent, "SegmentTimeAccuracy", SegmentTimeAccuracy);
     }
 
     private void ColorButtonClick(object sender, EventArgs e)
@@ -219,5 +247,32 @@ public partial class PreviousSegmentSettings : UserControl
     private void chkPossibleTimeSave_CheckedChanged(object sender, EventArgs e)
     {
         rdoTimeSaveSeconds.Enabled = rdoTimeSaveTenths.Enabled = rdoTimeSaveHundredths.Enabled = rdoMilliseconds.Enabled = chkDropDecimalsPossibleTimeSave.Enabled = boxTimeSaveAccuracy.Enabled = chkDisplayPossibleTimeText.Enabled = chkPossibleTimeSave.Checked;
+        chkShowSegmentTime.Enabled = !chkPossibleTimeSave.Checked;
+    }
+
+    private void chkShowSegmentTime_CheckedChanged(object sender, EventArgs e)
+    {
+        rdoSegmentTimeSeconds.Enabled = rdoSegmentTimeTenths.Enabled = rdoSegmentTimeHundredths.Enabled = rdoSegmentTimeMilliseconds.Enabled = grpBoxSegmentTimer.Enabled = chkShowSegmentTimeHelperText.Enabled = chkShowSegmentTime.Checked;
+        chkPossibleTimeSave.Enabled = !chkShowSegmentTime.Checked;
+    }
+
+    private void rdoSegmentTimeSeconds_CheckedChanged(object sender, EventArgs e)
+    {
+        UpdateSegmentTimeAccuracy();
+    }
+
+    private void rdoSegmentTimeTenths_CheckedChanged(object sender, EventArgs e)
+    {
+        UpdateSegmentTimeAccuracy();
+    }
+
+    private void rdoSegmentTimeHundredths_CheckedChanged(object sender, EventArgs e)
+    {
+        UpdateSegmentTimeAccuracy();
+    }
+
+    private void rdoSegmentTimeMilliseconds_CheckedChanged(object sender, EventArgs e)
+    {
+        UpdateSegmentTimeAccuracy();
     }
 }

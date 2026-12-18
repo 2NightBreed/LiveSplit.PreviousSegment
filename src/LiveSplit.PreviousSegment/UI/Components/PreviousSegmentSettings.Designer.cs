@@ -61,6 +61,16 @@
             this.chkPossibleTimeSave = new System.Windows.Forms.CheckBox();
             this.chkDropDecimalsPossibleTimeSave = new System.Windows.Forms.CheckBox();
             this.chkDisplayPossibleTimeText = new System.Windows.Forms.CheckBox();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
+            this.chkShowSegmentTime = new System.Windows.Forms.CheckBox();
+            this.grpBoxSegmentTimer = new System.Windows.Forms.GroupBox();
+            this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
+            this.rdoSegmentTimeSeconds = new System.Windows.Forms.RadioButton();
+            this.rdoSegmentTimeTenths = new System.Windows.Forms.RadioButton();
+            this.rdoSegmentTimeHundredths = new System.Windows.Forms.RadioButton();
+            this.rdoSegmentTimeMilliseconds = new System.Windows.Forms.RadioButton();
+            this.chkShowSegmentTimeHelperText = new System.Windows.Forms.CheckBox();
             this.tableLayoutPanel1.SuspendLayout();
             this.groupBox6.SuspendLayout();
             this.tableLayoutPanel7.SuspendLayout();
@@ -72,6 +82,10 @@
             this.tableLayoutPanel3.SuspendLayout();
             this.boxTimeSaveAccuracy.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
+            this.groupBox3.SuspendLayout();
+            this.tableLayoutPanel5.SuspendLayout();
+            this.grpBoxSegmentTimer.SuspendLayout();
+            this.tableLayoutPanel6.SuspendLayout();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -91,17 +105,19 @@
             this.tableLayoutPanel1.Controls.Add(this.label12, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.chkTwoRows, 0, 2);
             this.tableLayoutPanel1.Controls.Add(this.groupBox2, 0, 5);
+            this.tableLayoutPanel1.Controls.Add(this.groupBox3, 0, 6);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(7, 7);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 6;
+            this.tableLayoutPanel1.RowCount = 7;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 83F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 102F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 131F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 102F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(462, 403);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(462, 504);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // groupBox6
@@ -525,6 +541,140 @@
             this.chkDisplayPossibleTimeText.Text = "Show Possible Time Save Text";
             this.chkDisplayPossibleTimeText.UseVisualStyleBackColor = true;
             // 
+            // groupBox3
+            // 
+            this.tableLayoutPanel1.SetColumnSpan(this.groupBox3, 4);
+            this.groupBox3.Controls.Add(this.tableLayoutPanel5);
+            this.groupBox3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.groupBox3.Location = new System.Drawing.Point(3, 406);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(456, 96);
+            this.groupBox3.TabIndex = 44;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "Segment Time";
+            // 
+            // tableLayoutPanel5
+            // 
+            this.tableLayoutPanel5.ColumnCount = 2;
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
+            this.tableLayoutPanel5.Controls.Add(this.chkShowSegmentTime, 0, 0);
+            this.tableLayoutPanel5.Controls.Add(this.grpBoxSegmentTimer, 0, 1);
+            this.tableLayoutPanel5.Controls.Add(this.chkShowSegmentTimeHelperText, 1, 0);
+            this.tableLayoutPanel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel5.Location = new System.Drawing.Point(3, 16);
+            this.tableLayoutPanel5.Name = "tableLayoutPanel5";
+            this.tableLayoutPanel5.RowCount = 2;
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel5.Size = new System.Drawing.Size(450, 77);
+            this.tableLayoutPanel5.TabIndex = 0;
+            // 
+            // chkShowSegmentTime
+            // 
+            this.chkShowSegmentTime.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkShowSegmentTime.AutoSize = true;
+            this.chkShowSegmentTime.Location = new System.Drawing.Point(7, 6);
+            this.chkShowSegmentTime.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkShowSegmentTime.Name = "chkShowSegmentTime";
+            this.chkShowSegmentTime.Size = new System.Drawing.Size(170, 17);
+            this.chkShowSegmentTime.TabIndex = 0;
+            this.chkShowSegmentTime.Text = "Show Segment Time";
+            this.chkShowSegmentTime.UseVisualStyleBackColor = true;
+            this.chkShowSegmentTime.CheckedChanged += new System.EventHandler(this.chkShowSegmentTime_CheckedChanged);
+            // 
+            // grpBoxSegmentTimer
+            // 
+            this.tableLayoutPanel5.SetColumnSpan(this.grpBoxSegmentTimer, 2);
+            this.grpBoxSegmentTimer.Controls.Add(this.tableLayoutPanel6);
+            this.grpBoxSegmentTimer.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grpBoxSegmentTimer.Location = new System.Drawing.Point(3, 32);
+            this.grpBoxSegmentTimer.Name = "grpBoxSegmentTimer";
+            this.grpBoxSegmentTimer.Size = new System.Drawing.Size(444, 42);
+            this.grpBoxSegmentTimer.TabIndex = 1;
+            this.grpBoxSegmentTimer.TabStop = false;
+            this.grpBoxSegmentTimer.Text = "Accuracy";
+            // 
+            // tableLayoutPanel6
+            // 
+            this.tableLayoutPanel6.ColumnCount = 4;
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel6.Controls.Add(this.rdoSegmentTimeSeconds, 0, 0);
+            this.tableLayoutPanel6.Controls.Add(this.rdoSegmentTimeTenths, 1, 0);
+            this.tableLayoutPanel6.Controls.Add(this.rdoSegmentTimeHundredths, 2, 0);
+            this.tableLayoutPanel6.Controls.Add(this.rdoSegmentTimeMilliseconds, 3, 0);
+            this.tableLayoutPanel6.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel6.Location = new System.Drawing.Point(3, 16);
+            this.tableLayoutPanel6.Name = "tableLayoutPanel6";
+            this.tableLayoutPanel6.RowCount = 1;
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 23F));
+            this.tableLayoutPanel6.Size = new System.Drawing.Size(438, 23);
+            this.tableLayoutPanel6.TabIndex = 0;
+            // 
+            // rdoSegmentTimeSeconds
+            // 
+            this.rdoSegmentTimeSeconds.AutoSize = true;
+            this.rdoSegmentTimeSeconds.Location = new System.Drawing.Point(3, 3);
+            this.rdoSegmentTimeSeconds.Name = "rdoSegmentTimeSeconds";
+            this.rdoSegmentTimeSeconds.Size = new System.Drawing.Size(67, 17);
+            this.rdoSegmentTimeSeconds.TabIndex = 0;
+            this.rdoSegmentTimeSeconds.TabStop = true;
+            this.rdoSegmentTimeSeconds.Text = "Seconds";
+            this.rdoSegmentTimeSeconds.UseVisualStyleBackColor = true;
+            this.rdoSegmentTimeSeconds.CheckedChanged += new System.EventHandler(this.rdoSegmentTimeSeconds_CheckedChanged);
+            // 
+            // rdoSegmentTimeTenths
+            // 
+            this.rdoSegmentTimeTenths.AutoSize = true;
+            this.rdoSegmentTimeTenths.Location = new System.Drawing.Point(112, 3);
+            this.rdoSegmentTimeTenths.Name = "rdoSegmentTimeTenths";
+            this.rdoSegmentTimeTenths.Size = new System.Drawing.Size(58, 17);
+            this.rdoSegmentTimeTenths.TabIndex = 1;
+            this.rdoSegmentTimeTenths.TabStop = true;
+            this.rdoSegmentTimeTenths.Text = "Tenths";
+            this.rdoSegmentTimeTenths.UseVisualStyleBackColor = true;
+            this.rdoSegmentTimeTenths.CheckedChanged += new System.EventHandler(this.rdoSegmentTimeTenths_CheckedChanged);
+            // 
+            // rdoSegmentTimeHundredths
+            // 
+            this.rdoSegmentTimeHundredths.AutoSize = true;
+            this.rdoSegmentTimeHundredths.Location = new System.Drawing.Point(221, 3);
+            this.rdoSegmentTimeHundredths.Name = "rdoSegmentTimeHundredths";
+            this.rdoSegmentTimeHundredths.Size = new System.Drawing.Size(80, 17);
+            this.rdoSegmentTimeHundredths.TabIndex = 2;
+            this.rdoSegmentTimeHundredths.TabStop = true;
+            this.rdoSegmentTimeHundredths.Text = "Hundredths";
+            this.rdoSegmentTimeHundredths.UseVisualStyleBackColor = true;
+            this.rdoSegmentTimeHundredths.CheckedChanged += new System.EventHandler(this.rdoSegmentTimeHundredths_CheckedChanged);
+            // 
+            // rdoSegmentTimeMilliseconds
+            // 
+            this.rdoSegmentTimeMilliseconds.AutoSize = true;
+            this.rdoSegmentTimeMilliseconds.Location = new System.Drawing.Point(330, 3);
+            this.rdoSegmentTimeMilliseconds.Name = "rdoSegmentTimeMilliseconds";
+            this.rdoSegmentTimeMilliseconds.Size = new System.Drawing.Size(82, 17);
+            this.rdoSegmentTimeMilliseconds.TabIndex = 3;
+            this.rdoSegmentTimeMilliseconds.TabStop = true;
+            this.rdoSegmentTimeMilliseconds.Text = "Milliseconds";
+            this.rdoSegmentTimeMilliseconds.UseVisualStyleBackColor = true;
+            this.rdoSegmentTimeMilliseconds.CheckedChanged += new System.EventHandler(this.rdoSegmentTimeMilliseconds_CheckedChanged);
+            // 
+            // chkShowSegmentTimeHelperText
+            // 
+            this.chkShowSegmentTimeHelperText.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkShowSegmentTimeHelperText.AutoSize = true;
+            this.chkShowSegmentTimeHelperText.Location = new System.Drawing.Point(187, 6);
+            this.chkShowSegmentTimeHelperText.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkShowSegmentTimeHelperText.Name = "chkShowSegmentTimeHelperText";
+            this.chkShowSegmentTimeHelperText.Size = new System.Drawing.Size(260, 17);
+            this.chkShowSegmentTimeHelperText.TabIndex = 2;
+            this.chkShowSegmentTimeHelperText.Text = "Show Segment Time Helper Text";
+            this.chkShowSegmentTimeHelperText.UseVisualStyleBackColor = true;
+            // 
             // PreviousSegmentSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -532,7 +682,7 @@
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "PreviousSegmentSettings";
             this.Padding = new System.Windows.Forms.Padding(7);
-            this.Size = new System.Drawing.Size(476, 417);
+            this.Size = new System.Drawing.Size(476, 518);
             this.Load += new System.EventHandler(this.PreviousSegmentSettings_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
@@ -551,6 +701,12 @@
             this.boxTimeSaveAccuracy.ResumeLayout(false);
             this.tableLayoutPanel4.ResumeLayout(false);
             this.tableLayoutPanel4.PerformLayout();
+            this.groupBox3.ResumeLayout(false);
+            this.tableLayoutPanel5.ResumeLayout(false);
+            this.tableLayoutPanel5.PerformLayout();
+            this.grpBoxSegmentTimer.ResumeLayout(false);
+            this.tableLayoutPanel6.ResumeLayout(false);
+            this.tableLayoutPanel6.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -590,5 +746,15 @@
         private System.Windows.Forms.RadioButton rdoMilliseconds;
         private System.Windows.Forms.CheckBox chkDropDecimalsPossibleTimeSave;
         private System.Windows.Forms.CheckBox chkDisplayPossibleTimeText;
+        private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel5;
+        private System.Windows.Forms.CheckBox chkShowSegmentTime;
+        private System.Windows.Forms.GroupBox grpBoxSegmentTimer;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel6;
+        private System.Windows.Forms.RadioButton rdoSegmentTimeSeconds;
+        private System.Windows.Forms.RadioButton rdoSegmentTimeTenths;
+        private System.Windows.Forms.RadioButton rdoSegmentTimeHundredths;
+        private System.Windows.Forms.RadioButton rdoSegmentTimeMilliseconds;
+        private System.Windows.Forms.CheckBox chkShowSegmentTimeHelperText;
     }
 }

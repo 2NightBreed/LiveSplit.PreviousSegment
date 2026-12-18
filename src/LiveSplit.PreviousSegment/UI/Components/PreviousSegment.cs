@@ -21,6 +21,7 @@ public class PreviousSegment : IComponent
 
     protected DeltaTimeFormatter DeltaFormatter { get; set; }
     protected PossibleTimeSaveFormatter TimeSaveFormatter { get; set; }
+    protected RegularTimeFormatter SegmentTimeFormatter { get; set; }
 
     public float PaddingTop => InternalComponent.PaddingTop;
     public float PaddingLeft => InternalComponent.PaddingLeft;
@@ -41,6 +42,7 @@ public class PreviousSegment : IComponent
         {
             UseCustomDeltaTimeFormatter = true
         };
+        SegmentTimeFormatter = new RegularTimeFormatter();
         Settings = new PreviousSegmentSettings()
         {
             CurrentState = state
@@ -175,16 +177,19 @@ public class PreviousSegment : IComponent
         DeltaFormatter.DropDecimals = Settings.DropDecimals;
         TimeSaveFormatter.Accuracy = Settings.TimeSaveAccuracy;
         TimeSaveFormatter.DropDecimals = Settings.DropDecimalsPossibleTimeSave;
+        SegmentTimeFormatter.Accuracy = Settings.SegmentTimeAccuracy;
 
         TimeSpan? timeChange = null;
         TimeSpan? timeSave = null;
+        TimeSpan? segmentTime = null;
         TimeSpan? liveSegment = LiveSplitStateHelper.CheckLiveDelta(state, false, comparison, state.CurrentTimingMethod);
         Color textColor = Settings.OverrideTextColor ? Settings.TextColor : state.LayoutSettings.TextColor;
         bool isFirstSegment = state.CurrentSplitIndex == 0;
         bool showPossibleTimeSaveText = Settings.ShowPossibleTimeSaveText;
         bool isNotRunning = state.CurrentPhase == TimerPhase.NotRunning;
         bool showPossibleTimeSaveTextAndEnabled = showPossibleTimeSaveText
-            && Settings.ShowPossibleTimeSave;
+            && Settings.ShowPossibleTimeSave
+            && !Settings.ShowSegmentTime;
         bool displayPossibleTimeSaveName = showPossibleTimeSaveTextAndEnabled
             && !isNotRunning
             && isFirstSegment
@@ -208,6 +213,7 @@ public class PreviousSegment : IComponent
             if (liveSegment != null)
             {
                 timeChange = liveSegment;
+                segmentTime = LiveSplitStateHelper.GetLiveSegmentTime(state, state.CurrentSplitIndex, state.CurrentTimingMethod);
                 timeSave = GetPossibleTimeSave(state, state.CurrentSplitIndex, comparison);
                 InternalComponent.InformationName = displayCombinedName
                     ? combinedName
@@ -216,6 +222,7 @@ public class PreviousSegment : IComponent
             else if (state.CurrentSplitIndex > 0)
             {
                 timeChange = LiveSplitStateHelper.GetPreviousSegmentDelta(state, state.CurrentSplitIndex - 1, comparison, state.CurrentTimingMethod);
+                segmentTime = LiveSplitStateHelper.GetPreviousSegmentTime(state, state.CurrentSplitIndex - 1, state.CurrentTimingMethod);
                 timeSave = GetPossibleTimeSave(state, state.CurrentSplitIndex - 1, comparison);
                 InternalComponent.InformationName = displayCombinedName ? combinedName : componentName;
             }
@@ -265,6 +272,12 @@ public class PreviousSegment : IComponent
             InternalComponent.LongestString = combinedName;
         }
 
+        string segmentTimeHelperText = Settings.ShowSegmentTime && Settings.ShowSegmentTimeHelperText
+            ? " " + T("Delta") + " / " + T("Time")
+            : "";
+        InternalComponent.InformationName += segmentTimeHelperText;
+        InternalComponent.LongestString += segmentTimeHelperText;
+
         if (InternalComponent.InformationName != previousNameText)
         {
             InternalComponent.AlternateNameText.Clear();
@@ -299,6 +312,14 @@ public class PreviousSegment : IComponent
                 InternalComponent.AlternateNameText.Add(T("Prev. Seg."));
             }
 
+            if (segmentTimeHelperText.Length > 0)
+            {
+                foreach (string alternate in InternalComponent.AlternateNameText.ToArray())
+                {
+                    InternalComponent.AlternateNameText.Add(alternate + segmentTimeHelperText);
+                }
+            }
+
             previousNameText = InternalComponent.InformationName;
         }
 
@@ -322,13 +343,15 @@ public class PreviousSegment : IComponent
                 }
                 : null;
 
-        bool shouldShowPossibleTimeSave = hasPossibleTimeSave && Settings.ShowPossibleTimeSave;
+        bool shouldShowPossibleTimeSave = hasPossibleTimeSave && Settings.ShowPossibleTimeSave && !Settings.ShowSegmentTime;
 
         string deltaText = displayPossibleTimeSaveName ? "" : DeltaFormatter.Format(timeChange);
         string timeSaveText = shouldShowPossibleTimeSave ? TimeSaveFormatter.Format(timeSave) : null;
+        string segmentTimeText = Settings.ShowSegmentTime && segmentTime.HasValue ? SegmentTimeFormatter.Format(segmentTime) : null;
+        string secondaryText = segmentTimeText ?? timeSaveText;
         InternalComponent.InformationValue = displayPossibleTimeSaveName
             ? timeSaveText ?? ""
-            : deltaText + (timeSaveText != null ? " / " + timeSaveText : "");
+            : deltaText + (secondaryText != null ? " / " + secondaryText : "");
 
         Color deltaColor = InternalComponent.ValueLabel.ForeColor;
         InternalComponent.ValueLabel.TextSegments = displayPossibleTimeSaveName
@@ -338,12 +361,12 @@ public class PreviousSegment : IComponent
                     new SimpleLabel.TextSegment(timeSaveText, state.LayoutSettings.AheadGainingTimeColor)
                 }
                 : Array.Empty<SimpleLabel.TextSegment>()
-            : timeSaveText != null
+            : secondaryText != null
                 ? new[]
                 {
                     new SimpleLabel.TextSegment(deltaText, deltaColor),
                     new SimpleLabel.TextSegment(" / ", textColor),
-                    new SimpleLabel.TextSegment(timeSaveText, state.LayoutSettings.AheadGainingTimeColor)
+                    new SimpleLabel.TextSegment(secondaryText, segmentTimeText != null ? textColor : state.LayoutSettings.AheadGainingTimeColor)
                 }
                 : new[]
                 {
